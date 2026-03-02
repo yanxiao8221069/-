@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简历筛选工具 - 游戏公司招聘助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🎮 简历筛选助手</h1>
+      <p class="subtitle">游戏设计岗位 · 智能初筛工具</p>
+    </header>
+
+    <main class="main">
+      <!-- 左侧：简历输入区 -->
+      <section class="panel input-panel">
+        <h2>📄 添加候选人</h2>
+
+        <!-- PDF 上传 -->
+        <div class="input-group pdf-upload-area">
+          <label>上传 PDF 简历</label>
+          <div class="file-drop-zone" id="pdfDropZone">
+            <input type="file" id="pdfInput" accept=".pdf" multiple hidden>
+            <span class="drop-text" id="dropText">拖拽 PDF 到此处，或点击选择文件</span>
+            <span class="file-names" id="fileNames"></span>
+          </div>
+          <button class="btn btn-primary" id="parsePdf" disabled>解析并添加</button>
+        </div>
+
+        <div class="divider">或手动输入</div>
+
+        <!-- 手动输入 -->
+        <div class="input-group">
+          <label>姓名</label>
+          <input type="text" id="candidateName" placeholder="候选人姓名">
+        </div>
+        <div class="input-group">
+          <label>简历内容（粘贴或输入）</label>
+          <textarea id="resumeContent" rows="5" placeholder="粘贴简历全文，或输入关键信息..."></textarea>
+        </div>
+        <div class="input-group">
+          <label>作品集链接（可选）</label>
+          <input type="url" id="portfolioUrl" placeholder="https://...">
+        </div>
+        <button class="btn btn-primary" id="addCandidate">添加候选人</button>
+        <button class="btn btn-secondary" id="loadDemo" style="margin-top: 0.5rem; width: 100%;">加载演示数据</button>
+      </section>
+
+      <!-- 中间：筛选规则 -->
+      <section class="panel rules-panel">
+        <h2>⚙️ 筛选规则</h2>
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-name">游戏行业经验</span>
+            <span class="rule-desc">有游戏/互联网相关经历</span>
+            <input type="range" min="0" max="10" value="8" class="rule-weight" data-rule="gameExp">
+            <span class="rule-value">8</span>分
+          </div>
+          <div class="rule-item">
+            <span class="rule-name">项目经历</span>
+            <span class="rule-desc">参与过完整游戏项目</span>
+            <input type="range" min="0" max="10" value="9" class="rule-weight" data-rule="projectExp">
+            <span class="rule-value">9</span>分
+          </div>
+          <div class="rule-item">
+            <span class="rule-name">技术工具</span>
+            <span class="rule-desc">Unity/Unreal/策划工具</span>
+            <input type="range" min="0" max="10" value="7" class="rule-weight" data-rule="tools">
+            <span class="rule-value">7</span>分
+          </div>
+          <div class="rule-item">
+            <span class="rule-name">设计能力</span>
+            <span class="rule-desc">GDD/原型/系统设计</span>
+            <input type="range" min="0" max="10" value="9" class="rule-weight" data-rule="design">
+            <span class="rule-value">9</span>分
+          </div>
+          <div class="rule-item">
+            <span class="rule-name">作品集</span>
+            <span class="rule-desc">有可展示的作品/Demo</span>
+            <input type="range" min="0" max="10" value="10" class="rule-weight" data-rule="portfolio">
+            <span class="rule-value">10</span>分
+          </div>
+        </div>
+        <div class="pass-threshold">
+          <label>通过分数线：</label>
+          <input type="number" id="passScore" min="0" max="100" value="60">
+          <span>分</span>
+        </div>
+      </section>
+
+      <!-- 右侧：候选人列表 -->
+      <section class="panel list-panel">
+        <h2>📋 候选人列表</h2>
+        <div class="list-actions">
+          <button class="btn btn-secondary" id="rescreen">重新筛选</button>
+          <span class="candidate-count">0 人</span>
+        </div>
+        <div class="candidates-list" id="candidatesList">
+          <div class="empty-state" id="emptyState">
+            <p>暂无候选人</p>
+            <p class="hint">在左侧添加简历开始筛选</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
